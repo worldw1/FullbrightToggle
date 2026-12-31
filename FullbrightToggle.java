@@ -1,0 +1,35 @@
+package dev.worldw1.fullbrighttoggle;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
+
+public final class FullbrightToggle implements ClientModInitializer {
+  private static final Config C = new Config("brightness", "12");
+
+  public static int num(String key, int fallback) {
+    return C.number(key, fallback, -16777215, 16777215);
+  }
+
+  public static boolean enabled;
+
+  public void onInitializeClient() {
+    var key =
+        KeyBindingHelper.registerKeyBinding(
+            new KeyMapping("Fullbright Toggle", 66, KeyMapping.Category.MISC));
+    ClientTickEvents.END_CLIENT_TICK.register(
+        mc -> {
+          var p = mc.player;
+          while (key.consumeClick()) {
+            enabled = !enabled;
+            if (p != null)
+              p.displayClientMessage(
+                  Component.literal("Fullbright " + (enabled ? "ON" : "OFF")), true);
+          }
+        });
+  }
+}

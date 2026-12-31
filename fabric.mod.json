@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "fullbrighttoggle",
+  "version": "1.0.0",
+  "name": "FullbrightToggle",
+  "description": "Press B to toggle enhanced lighting. Rebind in Controls. Vanilla brightness settings stay unchanged.",
+  "authors": [
+    "worldw1"
+  ],
+  "environment": "client",
+  "license": "All Rights Reserved",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "entrypoints": {
+    "client": [
+      "dev.worldw1.fullbrighttoggle.FullbrightToggle"
+    ]
+  },
+  "contact": {
+    "sources": "https://github.com/worldw1/FullbrightToggle"
+  },
+  "mixins": [
+    "fullbrighttoggle.mixins.json"
+  ],
+  "icon": "icon.png"
+}
