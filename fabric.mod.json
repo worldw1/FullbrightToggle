@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fullbrighttoggle",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "FullbrightToggle",
   "description": "Press B to toggle enhanced lighting. Rebind in Controls. Vanilla brightness settings stay unchanged.",
   "authors": [
