@@ -12,7 +12,11 @@ public final class FullbrightToggle implements ClientModInitializer {
   private static final Config C = new Config("resetOnLeave", "1", "brightness", "12");
 
   public static int num(String key, int fallback) {
-    return C.number(key, fallback, -16777215, 16777215);
+    return switch (key) {
+      case "resetOnLeave" -> C.number(key, fallback, 0, 1);
+      case "brightness" -> C.number(key, fallback, 1, 30);
+      default -> fallback;
+    };
   }
 
   public static boolean enabled;
