@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 
 public final class FullbrightToggle implements ClientModInitializer {
-  private static final Config C = new Config("brightness", "12");
+  private static final Config C = new Config("resetOnLeave", "1", "brightness", "12");
 
   public static int num(String key, int fallback) {
     return C.number(key, fallback, -16777215, 16777215);
@@ -24,6 +24,7 @@ public final class FullbrightToggle implements ClientModInitializer {
     ClientTickEvents.END_CLIENT_TICK.register(
         mc -> {
           var p = mc.player;
+          if(p==null&&num("resetOnLeave",1)==1){enabled=false;while(key.consumeClick()){}return;}
           while (key.consumeClick()) {
             enabled = !enabled;
             if (p != null)
